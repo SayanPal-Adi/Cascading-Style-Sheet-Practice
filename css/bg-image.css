@@ -1,6 +1,6 @@
 #bg-image{
     color:white;
-    background-image: url("../image.png");
+    background: url("../image.png");
     background-repeat: no-repeat;
     background-size: cover;
     background-position: center;
