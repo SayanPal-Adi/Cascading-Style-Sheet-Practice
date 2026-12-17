@@ -4,380 +4,1205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CSS Positioning Playground</title>
+<title>The CSS Classroom | Learn Positioning</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --ink: #20263b;
+    --muted: #747c91;
+    --paper: #fffdf8;
+    --blue: #5378e9;
+    --purple: #9870e8;
+    --orange: #e9a34e;
+    --green: #50a989;
+    --red: #e87979;
+    --border: #e9e7e1;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background: #f4f6fb;
-    color: #202438;
-    line-height: 1.6;
+    background: #f6f4ef;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
 }
 
 header {
-    background: #171d35;
+    background: #222b43;
     color: white;
-    padding: 35px 20px;
-    text-align: center;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
 }
 
-header h1 {
-    font-size: 32px;
+.logo {
+    font-family: 'Outfit';
+    font-size: 21px;
+    font-weight: 800;
 }
 
-header p {
-    color: #b9c2df;
-    margin-top: 8px;
+.logo span {
+    color: #f2bd73;
+}
+
+.header-label {
+    color: #c4cde0;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hero {
+    background: #222b43;
+    color: white;
+    padding: 80px 7% 105px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "CSS";
+    position: absolute;
+    right: 7%;
+    bottom: -80px;
+    font-family: 'Outfit';
+    font-size: 240px;
+    font-weight: 800;
+    color: #ffffff08;
+    pointer-events: none;
+}
+
+.eyebrow {
+    color: #f2bd73;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-family: 'Outfit';
+    font-size: clamp(38px, 6vw, 70px);
+    line-height: 1.12;
+    max-width: 700px;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #f2bd73;
+}
+
+.hero p {
+    color: #c4cde0;
+    max-width: 540px;
+    font-size: 16px;
+}
+
+.hero-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 24px;
+    background: #f2bd73;
+    color: #222b43;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 800;
+    transition: .25s;
+}
+
+.hero-button:hover {
+    transform: translateY(-4px);
+    background: white;
 }
 
 .container {
-    max-width: 1000px;
-    margin: 35px auto;
-    padding: 0 20px;
+    width: min(1080px, 88%);
+    margin: auto;
 }
 
-.demo {
-    background: white;
-    border-radius: 14px;
+.intro {
+    margin: 65px 0 35px;
+}
+
+.section-label {
+    color: #9a7b48;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.intro h2 {
+    font-family: 'Outfit';
+    font-size: 34px;
+    margin: 7px 0;
+}
+
+.intro p {
+    color: var(--muted);
+    max-width: 650px;
+}
+
+.classroom {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-bottom: 65px;
+    box-shadow: 0 10px 40px #292d3910;
+}
+
+.class-top {
+    background: #f1eadc;
+    padding: 15px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.class-top strong {
+    font-family: 'Outfit';
+}
+
+.class-top span {
+    font-size: 12px;
+    color: #857a68;
+}
+
+.board {
+    background: #354d48;
+    margin: 24px auto;
+    width: 82%;
     padding: 25px;
-    margin-bottom: 30px;
-    box-shadow: 0 4px 15px #0000000a;
+    text-align: center;
+    color: #f8f5dc;
+    border-radius: 8px;
+    box-shadow: 0 5px 0 #263b37;
 }
 
-.demo h2 {
-    margin-bottom: 8px;
+.board small {
+    color: #b7d4be;
+    letter-spacing: 2px;
+    font-size: 10px;
 }
 
-.description {
-    color: #667085;
-    margin-bottom: 20px;
+.board h3 {
+    font-family: 'Outfit';
+    font-size: 26px;
 }
 
-.stage {
-    background: #f1f4fa;
-    border: 2px dashed #cbd3e1;
+.board p {
+    font-size: 12px;
+    color: #d5dfd2;
+}
+
+.desk-area {
+    padding: 5px 25px 35px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+
+.student {
+    padding: 15px 5px;
+    border-radius: 12px;
+    background: #f8f7f3;
+    border: 1px solid var(--border);
+    transition: .25s;
+}
+
+.student:hover {
+    transform: translateY(-5px);
+}
+
+.student .emoji {
+    font-size: 38px;
+    display: block;
+}
+
+.student strong {
+    display: block;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.student small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.lessons {
+    display: grid;
+    gap: 35px;
+    margin-bottom: 75px;
+}
+
+.lesson {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px #292d3909;
+}
+
+.lesson-head {
+    padding: 22px 27px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.number {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--color);
+    color: white;
+    font-family: 'Outfit';
+    font-size: 20px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.lesson-head h3 {
+    font-family: 'Outfit';
+    font-size: 23px;
+}
+
+.lesson-head p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.lesson-body {
+    padding: 27px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.story-tag {
+    font-size: 11px;
+    color: var(--color);
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.story h4 {
+    font-family: 'Outfit';
+    font-size: 19px;
+    margin: 9px 0;
+}
+
+.story p {
+    color: #697287;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.teacher {
+    background: #f7f5f0;
     border-radius: 10px;
+    padding: 14px;
+    font-size: 13px;
+    border-left: 4px solid var(--color);
+}
+
+.teacher b {
+    color: var(--ink);
+}
+
+.example {
+    background: #20283b;
+    border-radius: 12px;
+    overflow: hidden;
+    color: white;
+}
+
+.example-head {
+    padding: 12px 16px;
+    background: #29334a;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #cbd5e1;
+}
+
+.example pre {
     padding: 20px;
+    font-size: 12px;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-x: auto;
+    color: #b9d5ff;
+}
+
+.example .comment {
+    color: #91bba0;
+}
+
+.example .property {
+    color: #f3c47b;
+}
+
+.visual {
+    margin-top: 20px;
+    background: #f5f5f2;
+    padding: 17px;
+    border-radius: 11px;
+    border: 1px dashed #d9d8d1;
     min-height: 150px;
     position: relative;
-    overflow: visible;
+    overflow: hidden;
+}
+
+.visual-label {
+    font-size: 10px;
+    color: #777f90;
+    margin-bottom: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 .box {
-    width: 125px;
-    height: 65px;
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 105px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
     color: white;
-    font-weight: bold;
 }
 
 .normal {
-    background: #64748b;
-}
-
-.static-box {
-    position: static;
+    background: #7b8497;
 }
 
 .relative-box {
+    background: var(--blue);
     position: relative;
-    top: 20px;
-    left: 40px;
-    background: #2563eb;
+    left: 30px;
+    top: 12px;
 }
 
-.placeholder {
-    border: 2px dashed #2563eb;
-    background: #dbeafe;
-    color: #1e40af;
-    width: 125px;
-    height: 65px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.original {
+    width: 105px;
+    height: 48px;
+    border: 2px dashed var(--blue);
+    border-radius: 8px;
+    background: #5378e91a;
+    position: absolute;
+    top: 47px;
+    left: 17px;
+}
+
+.absolute-parent {
+    height: 145px;
+    border: 2px dashed var(--purple);
+    background: #9870e812;
     border-radius: 9px;
-    font-size: 12px;
-}
-
-.absolute-stage {
-    height: 180px;
     position: relative;
-    border: 2px dashed #9333ea;
-    background: #f3e8ff;
-    border-radius: 10px;
-    padding: 12px;
+    padding: 10px;
 }
 
 .absolute-box {
     position: absolute;
-    top: 15px;
-    right: 15px;
-    background: #9333ea;
+    top: 10px;
+    right: 10px;
+    background: var(--purple);
 }
 
-.fixed-box {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: #dc2626;
-    z-index: 100;
-    box-shadow: 0 4px 15px #0003;
-    width: 145px;
-    height: 55px;
-    font-size: 13px;
+.fixed-demo {
+    background: #fff0ed;
+    padding: 15px;
+    border-radius: 8px;
+    color: #a95050;
+    font-size: 12px;
 }
 
 .sticky-demo {
-    height: 240px;
+    height: 180px;
     overflow-y: auto;
-    border: 2px dashed #d97706;
-    border-radius: 10px;
-    background: #fffbeb;
+    background: #fff6e8;
+    border-radius: 9px;
+    border: 1px solid #ead5ad;
 }
 
-.sticky-box {
+.sticky-header {
     position: sticky;
     top: 0;
-    background: #d97706;
-    width: 100%;
-    height: 55px;
+    background: var(--orange);
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-size: 12px;
+    font-weight: 800;
     z-index: 2;
-    border-radius: 0;
 }
 
 .sticky-content {
-    padding: 20px;
+    padding: 18px;
 }
 
 .sticky-content p {
-    margin-bottom: 25px;
+    padding: 14px 0;
+    border-bottom: 1px solid #ead5ad;
+    font-size: 12px;
+    color: #806c50;
 }
 
-.note {
-    margin-top: 20px;
-    padding: 14px;
-    border-radius: 8px;
-    background: #f1f5f9;
-    color: #334155;
+.interactive {
+    margin-top: 16px;
+    padding: 15px;
+    background: #eef4ff;
+    border-radius: 9px;
+    font-size: 12px;
+    color: #425d93;
+}
+
+.action {
+    margin-top: 12px;
+    padding: 9px 15px;
+    background: var(--color, #5378e9);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.action:hover {
+    filter: brightness(.9);
+}
+
+.memory {
+    background: #222b43;
+    color: white;
+    border-radius: 17px;
+    padding: 35px;
+    margin-bottom: 65px;
+}
+
+.memory h2 {
+    font-family: 'Outfit';
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.memory-row {
+    padding: 13px 0;
+    border-bottom: 1px solid #ffffff20;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
     font-size: 14px;
 }
 
-code {
-    background: #e9edf5;
-    color: #4338ca;
-    padding: 3px 6px;
-    border-radius: 4px;
+.memory-row span:last-child {
+    color: #f2bd73;
+    text-align: right;
+}
+
+.quiz {
+    background: white;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    margin-bottom: 80px;
+}
+
+.quiz h2 {
+    font-family: 'Outfit';
+    font-size: 28px;
+}
+
+.question {
+    padding: 22px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.question p {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.question label {
+    display: block;
+    padding: 8px 12px;
+    margin: 5px 0;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.question label:hover {
+    background: #f5f6fb;
+}
+
+.question input {
+    margin-right: 8px;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 8px;
+    background: #eaf5ee;
+    color: #286d47;
+    display: none;
 }
 
 footer {
+    background: #222b43;
+    color: #bdc7db;
     text-align: center;
-    padding: 30px;
-    color: #64748b;
+    padding: 35px;
+    font-size: 12px;
 }
 
+footer strong {
+    color: #f2bd73;
+}
+
+@media(max-width:700px) {
+    .desk-area {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lesson-body {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 60px 7% 80px;
+    }
+
+    .header-label {
+        display: none;
+    }
+
+    .memory-row {
+        font-size: 12px;
+    }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>CSS Positioning Playground</h1>
-    <p>Understand all five CSS position properties visually</p>
+    <div class="logo">The CSS <span>Classroom.</span></div>
+    <div class="header-label">A LITTLE STORY. A BIG CONCEPT.</div>
 </header>
+
+<section class="hero">
+    <div class="eyebrow">YOUR WEB DEVELOPMENT CLASS</div>
+    <h1>Five students.<br>Five different <span>positions.</span></h1>
+    <p>
+        Imagine a classroom where five students receive five different
+        instructions from their teacher. Their actions will help you
+        understand CSS positioning without memorising definitions.
+    </p>
+    <a href="#classroom" class="hero-button">Enter the classroom ↓</a>
+</section>
 
 <main class="container">
 
-    <!-- STATIC -->
-    <section class="demo">
-        <h2>1. Position: Static</h2>
-        <p class="description">
-            Default positioning. Elements follow the normal document flow.
-        </p>
+<section class="intro" id="classroom">
+    <div class="section-label">CHAPTER 01 — THE SETTING</div>
+    <h2>Welcome to Class 6!</h2>
+    <p>
+        There are five students in this classroom. Their teacher is about
+        to teach them something interesting. Let's see what happens.
+    </p>
+</section>
 
-        <div class="stage">
-            <div class="box normal">Box 1</div>
-            <br>
-            <div class="box static-box" style="background:#64748b;">
-                Static Box
+<section class="classroom">
+    <div class="class-top">
+        <strong>🏫 Room 06 — Computer Science</strong>
+        <span>Monday · 10:00 AM</span>
+    </div>
+
+    <div class="board">
+        <small>TODAY'S LESSON</small>
+        <h3>CSS POSITIONING</h3>
+        <p>How do elements decide where to stay?</p>
+    </div>
+
+    <div class="desk-area">
+        <div class="student">
+            <span class="emoji">👦</span>
+            <strong>Sam</strong>
+            <small>Static</small>
+        </div>
+        <div class="student">
+            <span class="emoji">👧</span>
+            <strong>Mia</strong>
+            <small>Relative</small>
+        </div>
+        <div class="student">
+            <span class="emoji">🧒</span>
+            <strong>Leo</strong>
+            <small>Absolute</small>
+        </div>
+        <div class="student">
+            <span class="emoji">👨</span>
+            <strong>Noah</strong>
+            <small>Fixed</small>
+        </div>
+        <div class="student">
+            <span class="emoji">👩</span>
+            <strong>Emma</strong>
+            <small>Sticky</small>
+        </div>
+    </div>
+</section>
+
+<section class="intro">
+    <div class="section-label">CHAPTER 02 — THE FIVE STORIES</div>
+    <h2>What does the teacher say?</h2>
+    <p>
+        Every student gets a different instruction. Pay attention to
+        what happens to their original seats.
+    </p>
+</section>
+
+<section class="lessons">
+
+<!-- STATIC -->
+<article class="lesson" style="--color:#718096">
+    <div class="lesson-head">
+        <div class="number">01</div>
+        <div>
+            <h3>Sam — The Obedient Student</h3>
+            <p>position: static</p>
+        </div>
+    </div>
+
+    <div class="lesson-body">
+        <div class="story">
+            <div class="story-tag">📖 THE STORY</div>
+            <h4>Sam follows the classroom rules.</h4>
+            <p>
+                The teacher says, "Everyone, sit in your assigned seats.
+                Nobody should move!"
+            </p>
+            <p>
+                Sam sits in his normal seat. Mia sits next to him.
+                Leo sits after Mia.
+            </p>
+            <p>
+                Nobody moves. Everything stays in its normal order.
+                That's exactly how static positioning works.
+            </p>
+            <div class="teacher">
+                👩‍🏫 <b>Teacher says:</b><br>
+                "Stay exactly where you naturally belong!"
             </div>
-            <br>
-            <div class="box normal">Box 3</div>
         </div>
 
-        <div class="note">
-            <strong>Observe:</strong> The boxes appear one after another.
-            Properties like top, left, right and bottom do not move a static element.
-        </div>
-    </section>
-
-
-    <!-- RELATIVE -->
-    <section class="demo">
-        <h2>2. Position: Relative</h2>
-        <p class="description">
-            Moves the element from its original position.
-        </p>
-
-        <div class="stage">
-            <div class="box normal">Box 1</div>
-            <br>
-
-            <div class="placeholder">
-                Original position
-            </div>
-
-            <div class="box relative-box">
-                Relative Box
-            </div>
-
-            <br>
-            <div class="box normal">Box 3</div>
-        </div>
-
-        <div class="note">
-            <strong>Observe:</strong> The blue box moves 20px down and
-            40px right. Its original space is still reserved.
-        </div>
-    </section>
-
-
-    <!-- ABSOLUTE -->
-    <section class="demo">
-        <h2>3. Position: Absolute</h2>
-        <p class="description">
-            Removed from normal flow and positioned relative to its nearest
-            positioned ancestor.
-        </p>
-
-        <div class="absolute-stage">
-            <p>Parent container (position: relative)</p>
-
-            <div class="box absolute-box">
-                Absolute
-            </div>
-        </div>
-
-        <div class="note">
-            <strong>Observe:</strong> The purple box is positioned 15px
-            from the parent's top and right edges. It does not reserve
-            its original space.
-        </div>
-    </section>
-
-
-    <!-- FIXED -->
-    <section class="demo">
-        <h2>4. Position: Fixed</h2>
-        <p class="description">
-            Positioned relative to the viewport. Scroll the page to observe it.
-        </p>
-
-        <div class="stage">
-            <div class="box normal">Normal Box</div>
-            <br>
-            <div class="box normal">Another Box</div>
-            <br>
-            <div class="box normal">Third Box</div>
-        </div>
-
-        <div class="note">
-            <strong>Observe:</strong> Look at the red box in the bottom-right
-            corner of your screen. It stays there even when you scroll.
-        </div>
-    </section>
-
-
-    <!-- STICKY -->
-    <section class="demo">
-        <h2>5. Position: Sticky</h2>
-        <p class="description">
-            Scroll inside the yellow container to see the sticky element.
-        </p>
-
-        <div class="sticky-demo">
-
-            <div class="sticky-box">
-                Sticky Header (top: 0)
+        <div>
+            <div class="example">
+                <div class="example-head">
+                    <span>CSS CODE</span><span>01</span>
+                </div>
+                <pre>
+.student {
+    <span class="property">position: static;</span>
+}
+                </pre>
             </div>
 
-            <div class="sticky-content">
-                <p>Content section 1: Keep scrolling...</p>
-                <p>Content section 2: The header stays at the top.</p>
-                <p>Content section 3: This is sticky positioning.</p>
-                <p>Content section 4: The header remains visible.</p>
-                <p>Content section 5: Scroll back up to reset.</p>
-                <p>Content section 6: More scrolling content.</p>
+            <div class="visual">
+                <div class="visual-label">CLASSROOM VIEW</div>
+                <div class="box normal">Sam</div>
+                <br>
+                <div class="box normal">Mia</div>
+                <br>
+                <div class="box normal">Leo</div>
             </div>
 
+            <div class="interactive">
+                <b>Remember:</b> Static is the default position.
+                top, left, right and bottom do not move a static element.
+            </div>
+        </div>
+    </div>
+</article>
+
+
+<!-- RELATIVE -->
+<article class="lesson" style="--color:#5378e9">
+    <div class="lesson-head">
+        <div class="number">02</div>
+        <div>
+            <h3>Mia — The Student Who Moves a Little</h3>
+            <p>position: relative</p>
+        </div>
+    </div>
+
+    <div class="lesson-body">
+        <div class="story">
+            <div class="story-tag">📖 THE STORY</div>
+            <h4>Mia receives a special instruction.</h4>
+            <p>
+                The teacher says, "Mia, move 30 steps to your right
+                and 12 steps down."
+            </p>
+            <p>
+                Mia moves! But her original seat is still reserved.
+                Nobody else can automatically occupy that space.
+            </p>
+            <p>
+                Even though Mia has moved visually, the classroom
+                still remembers where she originally sat.
+            </p>
+            <div class="teacher">
+                👩‍🏫 <b>Teacher says:</b><br>
+                "You can move, but your original seat remains yours!"
+            </div>
         </div>
 
-        <div class="note">
-            <strong>Observe:</strong> The orange header sticks to the top
-            of the yellow scrollable container while its content scrolls.
+        <div>
+            <div class="example">
+                <div class="example-head">
+                    <span>CSS CODE</span><span>02</span>
+                </div>
+                <pre>
+.student {
+    <span class="property">position: relative;</span>
+    <span class="property">left: 30px;</span>
+    <span class="property">top: 12px;</span>
+}
+                </pre>
+            </div>
+
+            <div class="visual" id="relativeDemo">
+                <div class="visual-label">CLASSROOM VIEW</div>
+                <div class="original"></div>
+                <div class="box relative-box" id="relativeStudent">
+                    Mia
+                </div>
+                <p style="font-size:10px;color:#718096;margin-top:15px">
+                    Dashed outline = Mia's original seat.
+                </p>
+            </div>
+
+            <button class="action" style="--color:#5378e9"
+                onclick="moveMia()">
+                Move Mia / Reset
+            </button>
+
+            <div class="interactive">
+                <b>Remember:</b> Relative moves from the original
+                position, but keeps the original space reserved.
+            </div>
         </div>
-    </section>
+    </div>
+</article>
 
-    <!-- COMPARISON -->
-    <section class="demo">
-        <h2>Quick Comparison</h2>
 
-        <table style="width:100%; border-collapse:collapse; text-align:left;">
-            <tr style="background:#edf1f7;">
-                <th style="padding:12px;">Property</th>
-                <th style="padding:12px;">Normal Flow</th>
-                <th style="padding:12px;">Scroll Behaviour</th>
-            </tr>
+<!-- ABSOLUTE -->
+<article class="lesson" style="--color:#9870e8">
+    <div class="lesson-head">
+        <div class="number">03</div>
+        <div>
+            <h3>Leo — The Independent Student</h3>
+            <p>position: absolute</p>
+        </div>
+    </div>
 
-            <tr>
-                <td style="padding:12px;">Static</td>
-                <td>Yes</td>
-                <td>Scrolls normally</td>
-            </tr>
+    <div class="lesson-body">
+        <div class="story">
+            <div class="story-tag">📖 THE STORY</div>
+            <h4>Leo gets permission to sit anywhere.</h4>
+            <p>
+                The teacher says, "Leo, go and sit in the top-right
+                corner of this classroom."
+            </p>
+            <p>
+                Leo leaves his original seat and goes to the corner.
+                His old seat is now available for another student.
+            </p>
+            <p>
+                But there's a rule! Leo must measure his position
+                relative to the classroom's designated parent area.
+            </p>
+            <div class="teacher">
+                👩‍🏫 <b>Teacher says:</b><br>
+                "Go wherever I tell you. You don't need your old seat!"
+            </div>
+        </div>
 
-            <tr>
-                <td style="padding:12px;">Relative</td>
-                <td>Yes</td>
-                <td>Scrolls normally</td>
-            </tr>
+        <div>
+            <div class="example">
+                <div class="example-head">
+                    <span>CSS CODE</span><span>03</span>
+                </div>
+                <pre>
+.parent {
+    <span class="property">position: relative;</span>
+}
 
-            <tr>
-                <td style="padding:12px;">Absolute</td>
-                <td>No</td>
-                <td>Scrolls with containing block</td>
-            </tr>
+.student {
+    <span class="property">position: absolute;</span>
+    <span class="property">top: 10px;</span>
+    <span class="property">right: 10px;</span>
+}
+                </pre>
+            </div>
 
-            <tr>
-                <td style="padding:12px;">Fixed</td>
-                <td>No</td>
-                <td>Stays in viewport</td>
-            </tr>
+            <div class="visual">
+                <div class="visual-label">CLASSROOM VIEW</div>
+                <div class="absolute-parent">
+                    <span style="font-size:10px;color:#9870e8">
+                        Classroom (parent)
+                    </span>
+                    <div class="box absolute-box">Leo</div>
+                    <div style="font-size:11px;color:#9870e8;
+                        position:absolute;bottom:15px;left:15px">
+                        Free classroom space
+                    </div>
+                </div>
+            </div>
 
-            <tr>
-                <td style="padding:12px;">Sticky</td>
-                <td>Yes</td>
-                <td>Sticks at threshold</td>
-            </tr>
-        </table>
-    </section>
+            <div class="interactive">
+                <b>Remember:</b> Absolute is removed from normal flow.
+                It uses the nearest positioned ancestor as its reference.
+            </div>
+        </div>
+    </div>
+</article>
+
+
+<!-- FIXED -->
+<article class="lesson" style="--color:#dc7777">
+    <div class="lesson-head">
+        <div class="number">04</div>
+        <div>
+            <h3>Noah — The Student Who Never Moves</h3>
+            <p>position: fixed</p>
+        </div>
+    </div>
+
+    <div class="lesson-body">
+        <div class="story">
+            <div class="story-tag">📖 THE STORY</div>
+            <h4>Noah has a very special duty.</h4>
+            <p>
+                The principal says, "Noah, stand near the school gate.
+                No matter what happens, stay in that same position!"
+            </p>
+            <p>
+                Other students move around. The classroom changes.
+                But Noah remains at his assigned screen location.
+            </p>
+            <p>
+                That's exactly what a fixed element does on a webpage.
+                It stays attached to the browser viewport.
+            </p>
+            <div class="teacher">
+                👩‍🏫 <b>Principal says:</b><br>
+                "Never leave your position, even when the page moves!"
+            </div>
+        </div>
+
+        <div>
+            <div class="example">
+                <div class="example-head">
+                    <span>CSS CODE</span><span>04</span>
+                </div>
+                <pre>
+.student {
+    <span class="property">position: fixed;</span>
+    <span class="property">bottom: 20px;</span>
+    <span class="property">right: 20px;</span>
+}
+                </pre>
+            </div>
+
+            <div class="visual">
+                <div class="visual-label">CLASSROOM VIEW</div>
+                <div class="fixed-demo">
+                    <b>📜 Page content</b>
+                    <p>Student A is reading.</p>
+                    <p>Student B is writing.</p>
+                    <p>Student C is drawing.</p>
+                    <p>Noah stays in his fixed position.</p>
+                </div>
+                <p style="font-size:11px;margin-top:10px">
+                    Look at the bottom-right corner of your browser.
+                </p>
+            </div>
+
+            <div class="interactive">
+                <b>Remember:</b> Fixed positioning is relative to the
+                viewport in the usual case, and the element leaves normal flow.
+            </div>
+        </div>
+    </div>
+</article>
+
+
+<!-- STICKY -->
+<article class="lesson" style="--color:#d99b45">
+    <div class="lesson-head">
+        <div class="number">05</div>
+        <div>
+            <h3>Emma — The Student With a Special Rule</h3>
+            <p>position: sticky</p>
+        </div>
+    </div>
+
+    <div class="lesson-body">
+        <div class="story">
+            <div class="story-tag">📖 THE STORY</div>
+            <h4>Emma can move, but only up to a point.</h4>
+            <p>
+                The teacher says, "Emma, you can walk around normally.
+                But when you reach the classroom entrance, stop there!"
+            </p>
+            <p>
+                Emma initially moves normally. When she reaches the
+                specified position, she sticks there.
+            </p>
+            <p>
+                Other students can continue moving, but Emma stays
+                at the top until her containing area ends.
+            </p>
+            <div class="teacher">
+                👩‍🏫 <b>Teacher says:</b><br>
+                "Move normally first. Then stay when you reach the line!"
+            </div>
+        </div>
+
+        <div>
+            <div class="example">
+                <div class="example-head">
+                    <span>CSS CODE</span><span>05</span>
+                </div>
+                <pre>
+.student {
+    <span class="property">position: sticky;</span>
+    <span class="property">top: 0;</span>
+}
+                </pre>
+            </div>
+
+            <div class="visual">
+                <div class="visual-label">
+                    CLASSROOM VIEW — SCROLL INSIDE!
+                </div>
+
+                <div class="sticky-demo">
+                    <div class="sticky-header">
+                        👧 Emma — Sticky Student
+                    </div>
+                    <div class="sticky-content">
+                        <p>Emma walks towards the classroom entrance.</p>
+                        <p>Student A is writing in his notebook.</p>
+                        <p>Student B is reading a book.</p>
+                        <p>Student C is solving a problem.</p>
+                        <p>Emma has reached the entrance!</p>
+                        <p>Now Emma stays at the top.</p>
+                        <p>Other students continue their activities.</p>
+                        <p>The lesson continues...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interactive">
+                <b>Try it:</b> Scroll inside the yellow box. Watch Emma's
+                orange header stick to the top!
+            </div>
+        </div>
+    </div>
+</article>
+
+</section>
+
+
+<!-- MEMORY -->
+<section class="memory">
+    <div class="section-label" style="color:#f2bd73">
+        CHAPTER 03 — REVISION
+    </div>
+    <h2>Five students. Five rules.</h2>
+
+    <div class="memory-row">
+        <b>Sam — Static</b>
+        <span>Stays in normal position</span>
+    </div>
+
+    <div class="memory-row">
+        <b>Mia — Relative</b>
+        <span>Moves, keeps original space</span>
+    </div>
+
+    <div class="memory-row">
+        <b>Leo — Absolute</b>
+        <span>Leaves normal flow</span>
+    </div>
+
+    <div class="memory-row">
+        <b>Noah — Fixed</b>
+        <span>Stays relative to viewport</span>
+    </div>
+
+    <div class="memory-row">
+        <b>Emma — Sticky</b>
+        <span>Moves, then sticks</span>
+    </div>
+</section>
+
+
+<!-- QUIZ -->
+<section class="quiz">
+    <div class="section-label">CHAPTER 04 — YOUR TURN</div>
+    <h2>Did you understand the story?</h2>
+    <p style="color:#747c91;font-size:13px;margin-top:5px">
+        Answer these questions to test what you learned.
+    </p>
+
+    <form id="quizForm">
+
+        <div class="question">
+            <p>1. Which student stays in the normal seat?</p>
+            <label><input type="radio" name="q1" value="a"> Mia</label>
+            <label><input type="radio" name="q1" value="b"> Sam</label>
+            <label><input type="radio" name="q1" value="c"> Noah</label>
+        </div>
+
+        <div class="question">
+            <p>2. Who moves but keeps the original seat reserved?</p>
+            <label><input type="radio" name="q2" value="a"> Leo</label>
+            <label><input type="radio" name="q2" value="b"> Emma</label>
+            <label><input type="radio" name="q2" value="c"> Mia</label>
+        </div>
+
+        <div class="question">
+            <p>3. Which student stays at the same screen position?</p>
+            <label><input type="radio" name="q3" value="a"> Noah</label>
+            <label><input type="radio" name="q3" value="b"> Sam</label>
+            <label><input type="radio" name="q3" value="c"> Leo</label>
+        </div>
+
+        <div class="question">
+            <p>4. Who leaves the normal document flow?</p>
+            <label><input type="radio" name="q4" value="a"> Sam and Mia</label>
+            <label><input type="radio" name="q4" value="b"> Leo and Noah</label>
+            <label><input type="radio" name="q4" value="c"> Emma and Sam</label>
+        </div>
+
+        <div class="question">
+            <p>5. Who moves normally and then sticks?</p>
+            <label><input type="radio" name="q5" value="a"> Sam</label>
+            <label><input type="radio" name="q5" value="b"> Mia</label>
+            <label><input type="radio" name="q5" value="c"> Emma</label>
+        </div>
+
+        <button class="action" type="submit"
+            style="--color:#222b43;padding:13px 25px">
+            Submit my answers →
+        </button>
+    </form>
+
+    <div id="result"></div>
+</section>
 
 </main>
 
 <footer>
-    CSS Learning Playground | HTML + CSS
+    <strong>THE CSS CLASSROOM.</strong><br>
+    Learn concepts through stories, not memorisation.<br><br>
+    Made for curious web developers.
 </footer>
 
-<div class="box fixed-box">
-    Fixed Position
-</div>
+
+<script>
+
+// Relative positioning experiment
+let moved = false;
+
+function moveMia() {
+    const student = document.getElementById("relativeStudent");
+
+    moved = !moved;
+
+    if (moved) {
+        student.style.left = "55px";
+        student.style.top = "35px";
+    } else {
+        student.style.left = "30px";
+        student.style.top = "12px";
+    }
+}
+
+
+// Quiz logic
+document.getElementById("quizForm").addEventListener(
+    "submit", function(event) {
+
+    event.preventDefault();
+
+    const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "a",
+        q4: "b",
+        q5: "c"
+    };
+
+    let score = 0;
+
+    for (let question in answers) {
+        const selected = document.querySelector(
+            `input[name="${question}"]:checked`
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("result");
+
+    result.style.display = "block";
+    result.innerHTML =
+        `<h3>Your score: ${score}/5 🎉</h3>
+         <p>${score === 5
+            ? "Excellent! You understood all five positioning properties."
+            : "Good effort! Revisit the classroom stories and try again."
+         }</p>`;
+
+    result.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+});
+
+</script>
 
 </body>
 </html>
